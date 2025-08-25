@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>🎲 لعبة حجر ورقة مقص</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+            direction: rtl;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+        }
+        .result {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 لعبة حجر ورقة مقص</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" name="choice" value="rock">🪨 حجر</button>
+        <button type="submit" name="choice" value="paper">📄 ورقة</button>
+        <button type="submit" name="choice" value="scissors">✂️ مقص</button>
+    </form>
+
+    {% if user_choice and computer_choice %}
+        <div class="result">
+            <p>🧍 أنت اخترت: {{ user_choice|title }}</p>
+            <p>💻 الكمبيوتر اختار: {{ computer_choice|title }}</p>
+            <p>⚡ النتيجة: {{ result_message }}</p>
+        </div>
+    {% endif %}
+</body>
+</html>
+
+
+
+{% endblock content %}
+
